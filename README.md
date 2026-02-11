@@ -1,4 +1,4 @@
-# Heizungs-MQTT Integration
+# LOGO! Monitor Heizungs-MQTT Integration
 
 MQTT-Publisher für Heizungs-Daten mit Home Assistant Discovery-Support.
 
