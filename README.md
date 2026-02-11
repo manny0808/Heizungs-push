@@ -6,6 +6,18 @@ MQTT-Publisher für Heizungs-Daten mit Home Assistant Discovery-Support.
 
 Dieses Python-Script liest Daten von einer Heizungssteuerung (`data.php`) und publisht sie via MQTT an Home Assistant. Dank **MQTT Discovery** werden die Sensoren automatisch in Home Assistant erkannt – keine manuelle YAML-Konfiguration nötig.
 
+### Technisches Setup
+
+| Komponente | Beschreibung |
+|------------|--------------|
+| **Steuerung** | Siemens LOGO! (Kleinsteuerung/PLC) |
+| **Schnittstelle** | USB-Programmierkabel an Windows-Rechner |
+| **Monitor-Software** | Siemens LOGO! Monitor (Webinterface) |
+| **Datenquelle** | `data.php` vom LOGO! Monitor |
+| **Integration** | Python Script → MQTT → Home Assistant |
+
+Dies ist ein **Retrofit-Projekt**: Eine bestehende industrielle Siemens-Steuerung wird ohne Hardware-Eingriff "smart" gemacht, indem die Daten über das Webinterface ausgelesen und in ein modernes Smart Home System übertragen werden.
+
 ## Features
 
 - 🌡️ **5 Temperatursensoren**: Boiler unten/mitte, Holzkessel, Vorlauf, Außen
