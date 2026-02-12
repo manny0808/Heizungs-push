@@ -1,0 +1,11 @@
+# Konfigurations-Beispiel
+# Kopiere diese Datei nach config.py und passe die Werte an
+
+# MQTT Broker Einstellungen
+MQTT_HOST = "ha.lan.brunner-it.com"
+MQTT_PORT = 1883
+MQTT_USER = "dein-mqtt-user"
+MQTT_PASS = "dein-mqtt-passwort"
+
+# Heizung URL
+HEIZUNG_URL = "https://heizung.lan.brunner-it.com/data.php"

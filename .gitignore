@@ -1,0 +1,5 @@
+# Sensible Konfiguration
+config.py
+__pycache__/
+*.pyc
+*.log

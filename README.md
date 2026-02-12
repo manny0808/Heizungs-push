@@ -24,6 +24,7 @@ Dies ist ein **Retrofit-Projekt**: Eine bestehende industrielle Siemens-Steuerun
 - 🔥 **4 Aktoren**: Heizung Parterre/Keller/Dachwohnung, Pumpe Holzkessel
 - 🏠 **Home Assistant Discovery**: Sensoren erscheinen automatisch
 - ⏰ **Automatische Updates**: Alle 2 Minuten via Cron
+- 📊 **Dashboard Cards**: Fertige YAML-Vorlagen für schöne Visualisierungen
 
 ## Voraussetzungen
 
@@ -47,16 +48,30 @@ cd Heizungs-push
 pip3 install paho-mqtt
 ```
 
-### 3. Konfiguration anpassen
+### 3. Konfiguration erstellen
 
-Öffne `heizung-mqtt.py` und passe folgende Werte an:
+**Wichtig:** Credentials gehören NICHT in den Code! Erstelle eine `config.py` aus der Vorlage:
 
+```bash
+cp config.py.example config.py
+nano config.py
+```
+
+Passe die Werte in `config.py` an:
 ```python
-HEIZUNG_URL = "https://deine-heizung.local/data.php"
-MQTT_HOST = "dein-mqtt-broker.local"
+MQTT_HOST = "ha.lan.brunner-it.com"
 MQTT_PORT = 1883
-MQTT_USER = "dein-username"
-MQTT_PASS = "dein-passwort"
+MQTT_USER = "dein-mqtt-user"
+MQTT_PASS = "dein-mqtt-passwort"
+HEIZUNG_URL = "https://heizung.lan.brunner-it.com/data.php"
+```
+
+**Alternative:** Umgebungsvariablen verwenden:
+```bash
+export MQTT_HOST="ha.lan.brunner-it.com"
+export MQTT_USER="dein-user"
+export MQTT_PASS="dein-pass"
+export HEIZUNG_URL="https://heizung.lan.brunner-it.com/data.php"
 ```
 
 ### 4. Script ausführbar machen
@@ -79,16 +94,19 @@ Script in das Zielverzeichnis kopieren:
 ```bash
 mkdir -p /opt/heizung
 cp heizung-mqtt.py /opt/heizung/
+cp config.py /opt/heizung/  # Wichtig: Config auch mitkopieren!
 ```
 
 ### 6. Testen
 
 ```bash
-python3 /opt/heizung/heizung-mqtt.py
+cd /opt/heizung
+python3 heizung-mqtt.py
 ```
 
 Bei Erfolg siehst du:
 ```
+Konfiguration geladen aus: config.py
 MQTT verbunden mit ha.lan.brunner-it.com
 Discovery: homeassistant/sensor/heizung_boiler_unten/config
 ...
@@ -114,20 +132,65 @@ Enthaltene Sensoren:
 | Heizung Dachwohnung | Binary | Heat |
 | Heizung Pumpe Holzkessel | Binary | Running |
 
-## Datenformat
+## Dashboard Cards (Visualisierung)
 
-Die Heizung liefert Rohdaten im Format:
+Siehe `dashboard-cards.yaml` für fertige Dashboard-Karten:
+
+### Schnellstart:
+
+1. **In Home Assistant:**
+   - Einstellungen → Dashboards → Dein Dashboard bearbeiten
+   - Rechts oben auf „Card hinzufügen“
+   - Unten auf „YAML-Modus“ wechseln
+
+2. **CODE kopieren aus** `dashboard-cards.yaml`
+
+3. **Optionen in der Datei:**
+
+   **CARD 1:** Gauge Cards (Standard, empfohlen für Temperaturanzeige)  
+   **CARD 2:** Mini-Graph (Verlauf über 24h) – benötigt HACS → mini-graph-card  
+   **CARD 3:** Übersichtskarte mit allen Werten  
+   **CARD 4:** Wasserkessel Style (Thermometer-Look)  
+
+### Screenshot (empfohlene Anordnung):
+
+```
+┌────────────────────────────┬──────────────┐
+│  Temperatur Verlauf (2)    │  Boiler (1)│
+│  [Graph über 24h]          │  [Gauge]   │
+│                            │            │
+├──────────────────────────────────────────┤
+│  Übersicht alle Werte (3)               │
+│  Außen | Vorlauf | Keller | ...          │
+└──────────────────────────────────────────┘
+```
+
+## Dateiformat
+
+### Heizungs-Daten
+Die HEIZUNG gibt Rohdaten im Format:
 ```
 08:13:43#Mischer offen @0@#...#Temp_Boiler_unten 51,25 #Temp_Ausen -2,25 #...
 ```
-
 - `@-1@` = EIN (an)
 - `@0@` = AUS (aus)
+- Komma als Dezimaltrenner
+
+### Projektstruktur
+```
+Heizungs-push/
+├── heizung-mqtt.py        # Hauptscript (keine Credentials hardcoded!)
+├── config.py.example      # Config-Vorlage
+├── config.py              # Deine echte Config (.gitignore – nie commiten!)
+├── dashboard-cards.yaml   # Dashboard-Vorlagen für HA
+├── .gitignore            # Dateien die Git ignorieren soll
+└── README.md             # Diese Datei
+```
 
 ## Troubleshooting
 
 **MQTT Verbindung fehlgeschlagen:**
-- Prüfe Host, Port, User/Passwort
+- Prüfe Host, Port, User/Passwort in `config.py`
 - Firewall-Regeln prüfen
 
 **Heizung nicht erreichbar:**
@@ -138,6 +201,26 @@ Die Heizung liefert Rohdaten im Format:
 - MQTT-Integration in HA installiert?
 - Discovery aktiviert? (standardmäßig ja)
 - Topics mit MQTT-Explorer prüfen
+
+**Config wird nicht geladen:**
+- Prüfe: `config.py` existiert im selben Verzeichnis
+- Rechte: `chmod 600 config.py` (nur Lesbar für Owner)
+
+## Sicherheitshinweise
+
+⚠️ **config.py gehört NICHT ins Git!**  
+Die `.gitignore` ignoriert sie automatisch.
+
+Wenn du trotzdem per Umgebungsvariablen arbeiten willst:
+```bash
+# Cron mit Umgebungsvariablen:
+echo '*/2 * * * * root export MQTT_HOST="..."; /usr/bin/python3 /opt/heizung/heizung-mqtt.py >> /var/log/heizung-mqtt.log 2>&1' | sudo tee /etc/cron.d/heizung-mqtt
+```
+
+Oder erstelle eine `.env`-Datei und lade sie im Cron:
+```bash
+*/2 * * * * root cd /opt/heizung && source .env && /usr/bin/python3 heizung-mqtt.py >> /var/log/heizung-mqtt.log 2>&1
+```
 
 ## Lizenz
 

@@ -10,13 +10,22 @@ import urllib.request
 import paho.mqtt.client as mqtt
 from datetime import datetime
 import sys
+import os
 
-# === Konfiguration ===
-HEIZUNG_URL = "https://heizung.lan.brunner-it.com/data.php"
-MQTT_HOST = "ha.lan.brunner-it.com"
-MQTT_PORT = 1883
-MQTT_USER = "aabb"
-MQTT_PASS = "bbaabbaa"
+# Konfiguration laden (Datei oder Umgebungsvariablen)
+try:
+    from config import *
+    CONFIG_SOURCE = "config.py"
+except ImportError:
+    # Fallback auf Umgebungsvariablen
+    HEIZUNG_URL = os.environ.get('HEIZUNG_URL', 'https://heizung.lan.brunner-it.com/data.php')
+    MQTT_HOST = os.environ.get('MQTT_HOST', 'localhost')
+    MQTT_PORT = int(os.environ.get('MQTT_PORT', '1883'))
+    MQTT_USER = os.environ.get('MQTT_USER', '')
+    MQTT_PASS = os.environ.get('MQTT_PASS', '')
+    CONFIG_SOURCE = "environment"
+
+# Defaults
 BASE_TOPIC = "heizung"
 DEVICE_NAME = "Heizung Brunner"
 DEVICE_ID = "heizung_brunner_01"
@@ -144,6 +153,10 @@ def publish_data(client, temps, actors):
         print(f"Data: {topic} = {payload}")
 
 def main():
+    print(f"Konfiguration geladen aus: {CONFIG_SOURCE}")
+    print(f"MQTT Broker: {MQTT_HOST}:{MQTT_PORT}")
+    print(f"Heizung URL: {HEIZUNG_URL}")
+    
     # Daten holen
     try:
         raw = fetch_data()
