@@ -2,7 +2,7 @@
 # Kopiere diese Blöcke in deine Dashboard-Ansicht (Einstellungen → Dashboards → Card bearbeiten → YAML)
 
 # ═══════════════════════════════════════════════════════════════
-# CARD 1: Boiler Temperaturen (Gauge Cards)
+# CARD 1: Boiler Temperaturen (Gauge Cards) - KORRIGIERTE ENTITY-NAMEN
 # ═══════════════════════════════════════════════════════════════
 type: vertical-stack
 title: Boiler Temperatur
@@ -10,7 +10,7 @@ cards:
   - type: horizontal-stack
     cards:
       - type: gauge
-        entity: sensor.heizung_boiler_unten
+        entity: sensor.heizung_brunner_boiler_unten
         name: Unten
         min: 20
         max: 80
@@ -20,7 +20,7 @@ cards:
           red: 70
         needle: true
       - type: gauge
-        entity: sensor.heizung_boiler_mitte
+        entity: sensor.heizung_brunner_boiler_mitte
         name: Mitte
         min: 20
         max: 80
@@ -31,18 +31,18 @@ cards:
         needle: true
 
 # ═══════════════════════════════════════════════════════════════
-# CARD 2: Temperaturen Grap (24h Verlauf)
+# CARD 2: Temperaturen Graph (24h Verlauf)
 # Benötigt: HACS → mini-graph-card
 # ═══════════════════════════════════════════════════════════════
 type: custom:mini-graph-card
 entities:
-  - entity: sensor.heizung_boiler_unten
+  - entity: sensor.heizung_brunner_boiler_unten
     name: Boiler Unten
     color: blue
-  - entity: sensor.heizung_boiler_mitte
+  - entity: sensor.heizung_brunner_boiler_mitte
     name: Boiler Mitte
     color: orange
-  - entity: sensor.heizung_aussen
+  - entity: sensor.heizung_brunner_ausen
     name: Außen
     color: gray
 show:
@@ -55,7 +55,7 @@ line_width: 2
 smoothing: true
 
 # ═══════════════════════════════════════════════════════════════
-# CARD 3: Systemübersicht (Alle Werte)
+# CARD 3: Systemübersicht (Alle Werte) - KORRIGIERTE NAMEN
 # ═══════════════════════════════════════════════════════════════
 type: vertical-stack
 title: Heizungsübersicht
@@ -63,27 +63,27 @@ cards:
   - type: horizontal-stack
     cards:
       - type: entity
-        entity: sensor.heizung_aussen
+        entity: sensor.heizung_brunner_ausen
         name: Außen
       - type: entity
-        entity: sensor.heizung_vorlauf
+        entity: sensor.heizung_brunner_vorlauf
         name: Vorlauf
       - type: entity
-        entity: sensor.heizung_holzkessel
+        entity: sensor.heizung_brunner_holzkessel
         name: Holzkessel
   - type: horizontal-stack
     cards:
       - type: entity
-        entity: binary_sensor.heizung_dachwohnung
+        entity: binary_sensor.heizung_brunner_heizung_dachwohnung
         name: Dachwohnung
       - type: entity
-        entity: binary_sensor.heizung_keller
+        entity: binary_sensor.heizung_brunner_heizung_keller
         name: Keller
       - type: entity
-        entity: binary_sensor.heizung_parterre
+        entity: binary_sensor.heizung_brunner_heizung_parterre
         name: Parterre
       - type: entity
-        entity: binary_sensor.heizung_pumpe_holzkessel
+        entity: binary_sensor.heizung_brunner_pumpe_holzkessel
         name: Holzkessel Pumpe
       
 # ═══════════════════════════════════════════════════════════════
@@ -96,14 +96,14 @@ cards:
     image: /local/thermometer-bg.png
     elements:
       - type: state-label
-        entity: sensor.heizung_boiler_unten
+        entity: sensor.heizung_brunner_boiler_unten
         style:
           top: 60%
           left: 25%
           font-size: 24px
           color: white
       - type: state-label
-        entity: sensor.heizung_boiler_mitte
+        entity: sensor.heizung_brunner_boiler_mitte
         style:
           top: 40%
           left: 75%
@@ -111,18 +111,20 @@ cards:
           color: white
 
 # ═══════════════════════════════════════════════════════════════
-# INSTALLATION:
-# 1. Kopiere die gewünschten CARD-Blöcke in dein Dashboard
-# 2. Für CARD 2: HACS → Frontend → mini-graph-card installieren
-#    oder: Configuration → YAML mode → type: history-graph verwenden
-# 3. Passe entity-Namen an, falls deine anders heißen
+# WICHTIG: Entity-Namen anpassen falls nötig!
+#
+# Prüfe die korrekten Entity-Namen unter:
+# Einstellungen → Geräte & Dienste → Entities
+# Suche nach "heizung"
+#
+# Falls deine anders heißen, passe die Namen oben an!
 # ═══════════════════════════════════════════════════════════════
 
 # ALTERNATIVE OHNE HACS (History Graph Standard):
 type: history-graph
 title: Temperaturverlauf
 entities:
-  - sensor.heizung_boiler_unten
-  - sensor.heizung_boiler_mitte
-  - sensor.heizung_aussen
+  - sensor.heizung_brunner_boiler_unten
+  - sensor.heizung_brunner_boiler_mitte
+  - sensor.heizung_brunner_ausen
 hours_to_show: 24
