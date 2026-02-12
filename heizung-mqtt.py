@@ -130,7 +130,7 @@ def publish_discovery_sensors(client):
             "state_topic": f"{BASE_TOPIC}/actor/{sensor_id}",
             "payload_on": "ON",
             "payload_off": "OFF",
-            "device_class": "heat" if "heizung" in sensor_id else "running",
+            "device_class": "running",
             "unique_id": f"{DEVICE_ID}_{sensor_id}_actor",
             "device": DEVICE_INFO
         }
