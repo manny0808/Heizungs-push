@@ -1,11 +1,16 @@
 # Konfigurations-Beispiel
-# Kopiere diese Datei nach config.py und passe die Werte an
+# Kopiere diese Datei nach config.py und passe ALLE Werte an!
 
 # MQTT Broker Einstellungen
-MQTT_HOST = "ha.lan.brunner-it.com"
-MQTT_PORT = 1883
-MQTT_USER = "dein-mqtt-user"
+MQTT_HOST = "dein-mqtt-broker.local"  # z.B. "192.168.1.100" oder "homeassistant.local"
+MQTT_PORT = 1883                      # Standard-Port, bei SSL: 8883
+MQTT_USER = "dein-mqtt-username"
 MQTT_PASS = "dein-mqtt-passwort"
 
 # Heizung URL
-HEIZUNG_URL = "https://heizung.lan.brunner-it.com/data.php"
+HEIZUNG_URL = "https://deine-heizung.local/data.php"  # URL zum Siemens LOGO! Monitor
+
+# WICHTIG:
+# - Kopiere diese Datei nach config.py
+# - Trage deine ECHTEN Werte ein
+# - config.py wird niemals in Git committet (.gitignore)

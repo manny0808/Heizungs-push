@@ -30,8 +30,8 @@ Dies ist ein **Retrofit-Projekt**: Eine bestehende industrielle Siemens-Steuerun
 
 - Python 3
 - `paho-mqtt` Bibliothek (`pip3 install paho-mqtt`)
-- Zugriff auf Heizungs-URL (`https://heizung.lan.brunner-it.com/data.php`)
-- MQTT-Broker (z.B. Mosquitto auf `ha.lan.brunner-it.com:1883`)
+- Zugriff auf Heizungs-URL (z.B. `https://deine-heizung.local/data.php`)
+- MQTT-Broker (z.B. Mosquitto auf `dein-mqtt-broker.local:1883`)
 
 ## Installation
 
@@ -59,19 +59,19 @@ nano config.py
 
 Passe die Werte in `config.py` an:
 ```python
-MQTT_HOST = "ha.lan.brunner-it.com"
+MQTT_HOST = "dein-mqtt-broker.local"      # z.B. "192.168.1.100"
 MQTT_PORT = 1883
-MQTT_USER = "dein-mqtt-user"
+MQTT_USER = "dein-mqtt-username"
 MQTT_PASS = "dein-mqtt-passwort"
-HEIZUNG_URL = "https://heizung.lan.brunner-it.com/data.php"
+HEIZUNG_URL = "https://deine-heizung.local/data.php"
 ```
 
 **Alternative:** Umgebungsvariablen verwenden:
 ```bash
-export MQTT_HOST="ha.lan.brunner-it.com"
-export MQTT_USER="dein-user"
-export MQTT_PASS="dein-pass"
-export HEIZUNG_URL="https://heizung.lan.brunner-it.com/data.php"
+export MQTT_HOST="dein-mqtt-broker.local"
+export MQTT_USER="dein-mqtt-username"
+export MQTT_PASS="dein-mqtt-passwort"
+export HEIZUNG_URL="https://deine-heizung.local/data.php"
 ```
 
 ### 4. Script ausführbar machen
@@ -107,7 +107,7 @@ python3 heizung-mqtt.py
 Bei Erfolg siehst du:
 ```
 Konfiguration geladen aus: config.py
-MQTT verbunden mit ha.lan.brunner-it.com
+MQTT verbunden mit dein-mqtt-broker.local
 Discovery: homeassistant/sensor/heizung_boiler_unten/config
 ...
 Data: heizung/temperature/boiler_unten = 51.25
