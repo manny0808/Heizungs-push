@@ -42,7 +42,7 @@ entities:
   - entity: sensor.heizung_brunner_boiler_mitte
     name: Boiler Mitte
     color: orange
-  - entity: sensor.heizung_brunner_ausen
+  - entity: sensor.heizung_brunner_aussen
     name: Außen
     color: gray
 show:
@@ -63,7 +63,7 @@ cards:
   - type: horizontal-stack
     cards:
       - type: entity
-        entity: sensor.heizung_brunner_ausen
+        entity: sensor.heizung_brunner_aussen
         name: Außen
       - type: entity
         entity: sensor.heizung_brunner_vorlauf
@@ -126,5 +126,5 @@ title: Temperaturverlauf
 entities:
   - sensor.heizung_brunner_boiler_unten
   - sensor.heizung_brunner_boiler_mitte
-  - sensor.heizung_brunner_ausen
+  - sensor.heizung_brunner_aussen
 hours_to_show: 24
