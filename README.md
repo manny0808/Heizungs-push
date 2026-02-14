@@ -208,9 +208,6 @@ Heizungs-push/
 
 ## Sicherheitshinweise
 
-⚠️ **config.py gehört NICHT ins Git!**  
-Die `.gitignore` ignoriert sie automatisch.
-
 Wenn du trotzdem per Umgebungsvariablen arbeiten willst:
 ```bash
 # Cron mit Umgebungsvariablen:
